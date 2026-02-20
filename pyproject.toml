@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "gtlo"
+version = "0.1.0"
+description = "gTLO: A Generalized and Non-linear Multi-Objective Deep Reinforcement Learning Approach"
+authors = [{ name = "Johannes Dornheim", email = "johannes.dornheim@mailbox.org" }]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.7, <3.11"
+keywords = ["reinforcement-learning", "multi-objective", "morl", "openai-gym", "deep-learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Core runtime dependencies.
+# NOTE: tensorflow>=1.14,<2.0 and stable-baselines (v2) must be installed
+# manually via conda or pip because they depend on legacy CUDA/TF1 toolchains.
+# See README.md for step-by-step instructions.
+dependencies = [
+    "numpy>=1.20,<2.0",
+    "gym==0.18.*",
+    "Pillow>=4",
+    "stable-baselines>=2.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Repository = "https://github.com/johannes-dornheim/gTLO"
+Paper      = "https://arxiv.org/abs/2204.04988"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gtlo*"]
+
+# ---------------------------------------------------------------------------
+# Ruff — linter + formatter
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py37"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E741",  # ambiguous variable names (used for math notation in this codebase)
+    "B006",  # mutable default argument (inherited from stable-baselines patterns)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts   = "-v --tb=short"
+markers   = [
+    "slow: marks tests that require a running environment (deselect with -m 'not slow')",
+]
+
+# ---------------------------------------------------------------------------
+# Coverage
+# ---------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["gtlo"]
+omit   = ["gtlo/agents/morl_agent.py"]  # entry-point script; tested via integration
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

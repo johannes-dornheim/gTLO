@@ -1,17 +1,6 @@
+# setup.py is kept for compatibility with older tooling (e.g. `pip install .`
+# without PEP 517 support).  All project metadata and dependency declarations
+# have been migrated to pyproject.toml.  Do not add new configuration here.
 from setuptools import setup
 
-setup(
-    name='gtlo',
-    version='0.1',
-    keywords='rl, morl, environment, openai-gym, gym, optimal control',
-    author="Johannes Dornheim",
-    author_email='johannes.dornheim@mailbox.org',
-    install_requires=[
-        'numpy>=1.20',
-        'gym==0.18',
-        'pillow>=4',
-        'stable-baselines',
-    ],
-    packages=["gtlo"],
-    include_package_data=False
-)
+setup()
