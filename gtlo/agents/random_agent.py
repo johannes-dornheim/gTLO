@@ -1,3 +1,13 @@
+"""Random-action baseline agent for the Deep-Sea-Treasure environment.
+
+This script serves as a sanity-check and quick visualisation tool.  It runs
+a random policy on the ``van2014multi`` DST configuration and prints step
+information to stdout.
+
+Usage::
+
+    python gtlo/agents/random_agent.py
+"""
 from time import sleep
 
 import gym
@@ -9,8 +19,14 @@ from gym import logger
 from gtlo.fruityGym import PositionStateWrapper
 
 
-class RandomAgent(object):
-    """The world's simplest agent!"""
+class RandomAgent:
+    """Uniformly random baseline agent.
+
+    Selects actions by sampling uniformly from the action space at every step.
+
+    Args:
+        action_space: A Gym action space with a ``sample()`` method.
+    """
 
     def __init__(self, action_space):
         self.action_space = action_space

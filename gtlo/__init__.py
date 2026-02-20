@@ -1,3 +1,13 @@
+"""gTLO — Generalized and Non-linear Multi-Objective Deep Reinforcement Learning.
+
+Importing this package registers the ``fruity-gym-v0`` Gym environment so
+that ``gym.make('fruity-gym-v0', fruit_env=...)`` works after ``import gtlo``.
+
+See Also:
+    :mod:`gtlo.fruityGym` — environment wrappers.
+    :mod:`gtlo.sb_customizations` — DQN policy extensions.
+    :mod:`gtlo.agents.morl_agent` — training entry point.
+"""
 from gym.envs.registration import register
 from gtlo.fruityGym import FruityGymEnv
 
