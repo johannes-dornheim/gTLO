@@ -1,13 +1,18 @@
+import logging
+import os
+
 import numpy as np
+import pygame
 from gym import Env
 from gym.core import Wrapper
 from gym.spaces.box import Box
 from gym.spaces.discrete import Discrete
+
 import fruit.envs.games.deep_sea_treasure.engine as fruitengine
 from fruit.envs.games.deep_sea_treasure.engine import DeepSeaTreasure, DeepSeaTreasureConstants
 from fruit.envs.games.deep_sea_treasure.sprites import TreasureSprite
-import pygame
-import os
+
+log = logging.getLogger(__name__)
 
 
 class FruityGymEnv(Env):
@@ -98,7 +103,7 @@ class NamedDeepSeaTreasure(DeepSeaTreasure):
         self.extra_col_depths = []
         if seed is None or seed < 0 or seed >= 9999:
             if seed is not None and (seed < 0 or seed >= 9999):
-                print("Invalid seed ! Default seed = randint(0, 9999")
+                log.warning("Invalid seed %s — using a random seed in [0, 9999).", seed)
             self.seed = np.random.randint(0, 9999)
             self.random_seed = True
         else:
@@ -110,7 +115,7 @@ class NamedDeepSeaTreasure(DeepSeaTreasure):
         if self.agent_random:
             self.agent_col = np.random.randint(0, self.num_of_cols - 1)
         self.named_game = named_game
-        if named_game is 'van2014multi':
+        if named_game == 'van2014multi':
             """
             @article{van2014multi,
                 title={Multi-objective reinforcement learning using sets of pareto dominating policies},
@@ -141,7 +146,7 @@ class NamedDeepSeaTreasure(DeepSeaTreasure):
         self.rd = render
         if self.num_of_cols > 60:
             if self.rd:
-                print("Could not render when width > 60")
+                log.warning("Rendering disabled: width > 60 is not supported.")
                 self.rd = False
         self.screen = None
         self.speed = speed
@@ -271,7 +276,7 @@ class PositionStateWrapper(Wrapper):
     """
 
     def __init__(self, env):
-        print('one hot vector representation seems to work much better in tabular case!')
+        log.info("PositionStateWrapper: note that a one-hot vector representation works better in tabular settings.")
         super().__init__(env)
         assert not env.unwrapped.graphical_state, 'Position-State wrapper is meant for discrete state env'
         fruit_env = env.unwrapped.fruit_env
