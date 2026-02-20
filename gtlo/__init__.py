@@ -9,10 +9,15 @@ See Also:
     :mod:`gtlo.agents.morl_agent` — training entry point.
 """
 from gym.envs.registration import register
-from gtlo.fruityGym import FruityGymEnv
 
-register(
-    id=FruityGymEnv.ENV_ID,
-    entry_point='gtlo.fruityGym:FruityGymEnv',
-    max_episode_steps=2500,
-)
+try:
+    from gtlo.fruityGym import FruityGymEnv
+except ModuleNotFoundError as exc:
+    if exc.name not in {"fruit", "pygame"}:
+        raise
+else:
+    register(
+        id=FruityGymEnv.ENV_ID,
+        entry_point='gtlo.fruityGym:FruityGymEnv',
+        max_episode_steps=2500,
+    )
