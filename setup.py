@@ -1,6 +1,48 @@
-# setup.py is kept for compatibility with older tooling (e.g. `pip install .`
-# without PEP 517 support).  All project metadata and dependency declarations
-# have been migrated to pyproject.toml.  Do not add new configuration here.
-from setuptools import setup
+from pathlib import Path
 
-setup()
+from setuptools import find_packages, setup
+
+README = Path(__file__).parent.joinpath("README.md").read_text(encoding="utf-8")
+
+setup(
+    name="gtlo",
+    version="0.1.0",
+    description="gTLO: A Generalized and Non-linear Multi-Objective Deep Reinforcement Learning Approach",
+    long_description=README,
+    long_description_content_type="text/markdown",
+    author="Johannes Dornheim",
+    author_email="johannes.dornheim@mailbox.org",
+    license="MIT",
+    python_requires=">=3.6,<3.7",
+    keywords=[
+        "reinforcement-learning",
+        "multi-objective",
+        "morl",
+        "openai-gym",
+        "deep-learning",
+    ],
+    url="https://github.com/johannes-dornheim/gTLO",
+    project_urls={
+        "Paper": "https://arxiv.org/abs/2204.04988",
+    },
+    classifiers=[
+        "Programming Language :: Python :: 3",
+        "License :: OSI Approved :: MIT License",
+        "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    ],
+    install_requires=[
+        "numpy>=1.18,<1.20",
+        "gym==0.18.3",
+        "Pillow>=7,<9",
+        "stable-baselines==2.10.2",
+    ],
+    extras_require={
+        "dev": [
+            "pytest>=6.2,<7",
+            "pytest-cov>=3,<4",
+            "ruff>=0.0.290; python_version >= '3.7'",
+        ]
+    },
+    packages=find_packages(include=["gtlo", "gtlo.*"]),
+    include_package_data=False,
+)

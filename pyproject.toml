@@ -2,46 +2,6 @@
 requires = ["setuptools>=57,<60", "wheel"]
 build-backend = "setuptools.build_meta:__legacy__"
 
-[project]
-name = "gtlo"
-version = "0.1.0"
-description = "gTLO: A Generalized and Non-linear Multi-Objective Deep Reinforcement Learning Approach"
-authors = [{ name = "Johannes Dornheim", email = "johannes.dornheim@mailbox.org" }]
-license = { text = "MIT" }
-readme = "README.md"
-requires-python = ">=3.6, <3.7"
-keywords = ["reinforcement-learning", "multi-objective", "morl", "openai-gym", "deep-learning"]
-classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
-    "Topic :: Scientific/Engineering :: Artificial Intelligence",
-]
-
-# Core runtime dependencies.
-# NOTE: this repository targets a legacy TensorFlow 1.x stack.
-# Use conda (see environment.yml and README.md) as the default installation path.
-dependencies = [
-    "numpy>=1.18,<1.20",
-    "gym==0.18.3",
-    "Pillow>=7,<9",
-    "stable-baselines==2.10.2",
-]
-
-[project.optional-dependencies]
-dev = [
-    "pytest>=6.2,<7",
-    "pytest-cov>=3,<4",
-    "ruff>=0.0.290; python_version >= '3.7'",
-]
-
-[project.urls]
-Repository = "https://github.com/johannes-dornheim/gTLO"
-Paper      = "https://arxiv.org/abs/2204.04988"
-
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["gtlo*"]
-
 # ---------------------------------------------------------------------------
 # Ruff — linter + formatter
 # ---------------------------------------------------------------------------
