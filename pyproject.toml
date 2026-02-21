@@ -3,30 +3,6 @@ requires = ["setuptools>=57,<60", "wheel"]
 build-backend = "setuptools.build_meta:__legacy__"
 
 # ---------------------------------------------------------------------------
-# Ruff — linter + formatter
-# ---------------------------------------------------------------------------
-[tool.ruff]
-line-length = 100
-target-version = "py36"
-
-[tool.ruff.lint]
-select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "UP",  # pyupgrade
-]
-ignore = [
-    "E741",  # ambiguous variable names (used for math notation in this codebase)
-    "B006",  # mutable default argument (inherited from stable-baselines patterns)
-]
-
-[tool.ruff.lint.per-file-ignores]
-"tests/*" = ["E501"]
-
-# ---------------------------------------------------------------------------
 # Pytest
 # ---------------------------------------------------------------------------
 [tool.pytest.ini_options]

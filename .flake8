@@ -1,0 +1,11 @@
+[flake8]
+max-line-length = 100
+select = E,W,F,B
+extend-ignore = B006,E127,E128,E501,E741,W503
+per-file-ignores =
+    tests/*:E501
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    .vendor

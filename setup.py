@@ -40,7 +40,9 @@ setup(
         "dev": [
             "pytest>=6.2,<7",
             "pytest-cov>=3,<4",
-            "ruff>=0.0.290; python_version >= '3.7'",
+            "flake8==4.0.1; python_version < '3.8'",
+            "flake8>=7,<8; python_version >= '3.8'",
+            "flake8-bugbear>=24,<26; python_version >= '3.8'",
         ]
     },
     packages=find_packages(include=["gtlo", "gtlo.*"]),

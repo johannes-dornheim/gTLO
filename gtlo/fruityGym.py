@@ -91,8 +91,8 @@ class FruityGymEnv(Env):
 
     def _to_gym_space(self, fruit_space):
         """Convert a FruitAPI space descriptor to a Gym space."""
-        if type(fruit_space) == list:
-            assert False, "Make sure to apply a FruitAPI-Processor for graphical state"
+        if isinstance(fruit_space, list):
+            raise AssertionError("Make sure to apply a FruitAPI-Processor for graphical state")
         elif fruit_space.is_discrete() and len(fruit_space.get_shape()) == 1:
             return Discrete(fruit_space.get_max() + 1)
         elif self.graphical_state:

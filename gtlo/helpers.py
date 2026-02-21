@@ -11,12 +11,15 @@ Functions:
 """
 import csv
 import logging
-from typing import Callable, List, Optional, Tuple, Union
+from typing import TYPE_CHECKING, Callable, List, Optional, Tuple, Union
 
 import gym
 import numpy as np
 
 from stable_baselines.common.vec_env import VecEnv
+
+if TYPE_CHECKING:
+    from stable_baselines.common.base_class import BaseRLModel
 
 log = logging.getLogger(__name__)
 

@@ -65,7 +65,7 @@ if __name__ == '__main__':
     reward = 0
     done = False
 
-    for i in range(episode_count):
+    for _ in range(episode_count):
         ob = env.reset()
         while True:
             env.render()
