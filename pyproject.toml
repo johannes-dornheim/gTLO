@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=57,<60", "wheel"]
+build-backend = "setuptools.build_meta:__legacy__"
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts   = "-v --tb=short"
+markers   = [
+    "slow: marks tests that require a running environment (deselect with -m 'not slow')",
+]
+
+# ---------------------------------------------------------------------------
+# Coverage
+# ---------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["gtlo"]
+omit   = ["gtlo/agents/morl_agent.py"]  # entry-point script; tested via integration
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
