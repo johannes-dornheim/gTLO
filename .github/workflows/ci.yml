@@ -7,30 +7,43 @@ on:
     branches: [main]
 
 jobs:
-  lint-and-test:
-    name: Lint & Test (Python 3.10)
+  lint:
+    name: Lint (Ruff, Python 3.10)
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v4
-        with:
-          version: "latest"
-
       - name: Set up Python
-        run: uv python install
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
 
-      - name: Install dependencies
-        # NOTE: tensorflow 1.x and stable-baselines v2 cannot be installed in
-        # CI without GPU/CUDA setup, so we install only the dev extras and
-        # skip tests that require those heavy dependencies.
-        run: uv sync --extra dev --no-install-project
+      - name: Install Ruff
+        run: pip install "ruff>=0.0.290"
 
-      - name: Lint with ruff
-        run: uv run ruff check gtlo/
+      - name: Run Ruff
+        run: ruff check gtlo/
+
+  test:
+    name: Test (Conda Python 3.6)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Conda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          auto-update-conda: true
+          auto-activate-base: false
+
+      - name: Create environment
+        run: conda env create -f environment.yml
+
+      - name: Install project
+        run: conda run -n gtlo-py36 pip install -e . --no-deps
 
       - name: Run tests
         # -m "not slow" skips tests that require gym environments or GPU.
-        run: uv run pytest -m "not slow" --cov=gtlo --cov-report=term-missing
+        run: conda run -n gtlo-py36 pytest -m "not slow" --cov=gtlo --cov-report=term-missing

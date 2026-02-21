@@ -101,6 +101,7 @@ if __name__ == '__main__':
         f'_{experiment_label}'
     )
     multirun_dir = Path(f'{exp_path}/{exp_name}')
+    multirun_dir.parent.mkdir(parents=True, exist_ok=True)
     multirun_dir.mkdir()
 
     # Archive the agent script and config for reproducibility

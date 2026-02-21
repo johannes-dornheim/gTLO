@@ -2,6 +2,7 @@
 import textwrap
 from pathlib import Path
 
+import gym
 import numpy as np
 import pytest
 
@@ -67,7 +68,7 @@ def minimal_config(minimal_ini_file):
 # Lightweight mock Gym environment (no FruitAPI dependency)
 # ---------------------------------------------------------------------------
 
-class _MockFlatEnv:
+class _MockFlatEnv(gym.Env):
     """Minimal Gym-like environment with a 2-D flat observation and vector reward.
 
     Designed to be injected into environment wrappers without requiring any
@@ -76,9 +77,9 @@ class _MockFlatEnv:
 
     ENV_ID = "mock-flat-v0"
     graphical_state = False
+    reward_range = (-float("inf"), float("inf"))
 
     def __init__(self, obs_dim=2, n_actions=4):
-        import gym
         self.observation_space = gym.spaces.Box(
             low=np.zeros(obs_dim, dtype=np.float32),
             high=np.ones(obs_dim, dtype=np.float32),

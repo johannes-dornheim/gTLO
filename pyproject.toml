@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+requires = ["setuptools>=57,<60", "wheel"]
+build-backend = "setuptools.build_meta:__legacy__"
 
 [project]
 name = "gtlo"
@@ -9,7 +9,7 @@ description = "gTLO: A Generalized and Non-linear Multi-Objective Deep Reinforce
 authors = [{ name = "Johannes Dornheim", email = "johannes.dornheim@mailbox.org" }]
 license = { text = "MIT" }
 readme = "README.md"
-requires-python = ">=3.7, <3.11"
+requires-python = ">=3.6, <3.7"
 keywords = ["reinforcement-learning", "multi-objective", "morl", "openai-gym", "deep-learning"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -18,21 +18,20 @@ classifiers = [
 ]
 
 # Core runtime dependencies.
-# NOTE: tensorflow>=1.14,<2.0 and stable-baselines (v2) must be installed
-# manually via conda or pip because they depend on legacy CUDA/TF1 toolchains.
-# See README.md for step-by-step instructions.
+# NOTE: this repository targets a legacy TensorFlow 1.x stack.
+# Use conda (see environment.yml and README.md) as the default installation path.
 dependencies = [
-    "numpy>=1.20,<2.0",
-    "gym==0.18.*",
-    "Pillow>=4",
-    "stable-baselines>=2.10",
+    "numpy>=1.18,<1.20",
+    "gym==0.18.3",
+    "Pillow>=7,<9",
+    "stable-baselines==2.10.2",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7",
-    "pytest-cov>=4",
-    "ruff>=0.4",
+    "pytest>=6.2,<7",
+    "pytest-cov>=3,<4",
+    "ruff>=0.0.290; python_version >= '3.7'",
 ]
 
 [project.urls]
@@ -48,7 +47,7 @@ include = ["gtlo*"]
 # ---------------------------------------------------------------------------
 [tool.ruff]
 line-length = 100
-target-version = "py37"
+target-version = "py36"
 
 [tool.ruff.lint]
 select = [

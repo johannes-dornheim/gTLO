@@ -1,83 +1,79 @@
 # gTLO
-generalized multi-objective deep reinforcement learning algorithm
 
-## Installation
+Generalized multi-objective deep reinforcement learning algorithm.
 
-### Prerequisites
+## Installation (Conda-first, default)
 
-gTLO uses TensorFlow 1.x and stable-baselines v2, both of which require a manual
-installation step because they depend on legacy CUDA/cuDNN toolchains.
+This repository targets a legacy TensorFlow 1.x stack. The default and
+supported installation flow is Conda with Python 3.6.
 
-**(1) Install TensorFlow ≤ 1.14** (GPU recommended):
-
-```bash
-conda install tensorflow-gpu=1.14  # Python ≤ 3.7 required for TF 1.x
-```
-
-**(2.a) Deep-Sea Treasure environment** — install FruitAPI:
-
-Follow the instructions at <https://github.com/garlicdevs/Fruit-API>, then
-install the fork used by this project:
+1. Create the environment from the repository spec:
 
 ```bash
-pip install git+https://github.com/johannes-dornheim/Fruit-API
+conda env create -f environment.yml
+conda activate gtlo-py36
 ```
 
-**(2.b) Deep Drawing environment** — install gym\_fem:
-
-Requires Abaqus (v6.14+; student version is sufficient).  Follow the
-instructions at <https://github.com/johannes-dornheim/Reinforce-FE>.
-
-**(3) Install gTLO**
-
-With `pip`:
+2. Install this package in editable mode without re-resolving dependencies:
 
 ```bash
-pip install .
+pip install -e . --no-deps
 ```
 
-With [`uv`](https://github.com/astral-sh/uv) (recommended for development):
+### Optional environment dependencies
+
+Deep-Sea Treasure (DST / FruitAPI):
+
+Run the following manual steps:
 
 ```bash
-uv sync
+pip install pygame==1.9.6
+git clone https://github.com/johannes-dornheim/Fruit-API .vendor/Fruit-API
+pip install --no-deps -e .vendor/Fruit-API
 ```
+
+Do not install FruitAPI with plain `pip install git+...` in this project env.
+Its upstream dependency pins can downgrade `tensorflow`, `gym`, `numpy`, and
+`pillow` away from the gTLO-tested versions.
+
+Deep Drawing (`gym_fem`) requires Abaqus (v6.14+). Follow:
+<https://github.com/johannes-dornheim/Reinforce-FE>
+
+### Notes
+
+- `pip`-only / `uv`-only installation is not the primary supported path for this
+  repository because legacy TF1-era dependencies often break modern resolvers.
+- `pyproject.toml` is retained for packaging metadata, but environment creation
+  should be done with Conda.
 
 ---
 
-## Development Setup
+## Development setup
 
-Install the package together with all development dependencies (pytest, ruff,
-pytest-cov):
-
-```bash
-uv sync --extra dev
-# or
-pip install -e ".[dev]"
-```
-
-Run the linter:
-
-```bash
-ruff check gtlo/
-```
-
-Run the test suite:
+Use the same Conda environment (`gtlo-py36`) and run:
 
 ```bash
 pytest
-# with coverage report:
 pytest --cov=gtlo --cov-report=term-missing
 ```
+
+If you want to run Ruff, use a separate modern lint environment
+(Ruff itself does not target Python 3.6 runtimes).
 
 ---
 
 ## Run presets / reproduce paper results
 
 Experiments are managed by `gtlo/agents/morl_agent.py` and configured through
-`.ini` files.  To reproduce the results presented in the gTLO paper, use the
-preset configurations below.
+`.ini` files.
 
 ### DST (Deep-Sea Treasure)
+
+Ensure the output directory exists:
+
+```bash
+python -c "import os; os.makedirs('experiment_out', exist_ok=True)"
+```
 
 ```bash
 # gTLO
@@ -92,6 +88,16 @@ python gtlo/agents/morl_agent.py --config gtlo/agents/preset_configs/DST_gLinear
 
 The dTLQ baseline agent is available at
 <https://github.com/johannes-dornheim/Fruit-API> (`study_starter.py`).
+
+### DST troubleshooting
+
+- `ModuleNotFoundError: No module named 'fruit.envs'`
+  Use editable install from a source checkout:
+  `pip install --no-deps -e .vendor/Fruit-API`
+- `FileNotFoundError ... fruit/.../fonts/font.ttf`
+  The FruitAPI install is missing data assets; reinstall from source checkout as above.
+- Environment suddenly downgraded (e.g. `tensorflow 1.12`, `gym 0.9`, `numpy 1.16`)
+  Re-sync with `environment.yml`, then reinstall FruitAPI with `--no-deps`.
 
 ### Deep Drawing
 
